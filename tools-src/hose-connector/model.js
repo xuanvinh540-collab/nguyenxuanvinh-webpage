@@ -1,7 +1,7 @@
 // Hình học tham số của đầu nối, theo "pipet hread tighten.FCStd". Đơn vị mm, trục Z.
 // Đầu vào = đầu cắm O-ring (plug). Đầu ra = đầu gắn ống mềm (hose).
-export const DEFAULTS = { plugD: 21, plugC: 0, plugL: 20, hoseD: 16.8, hoseC: 0, wall: 2, hoseL: 17,
-  bodyL: 6, fl: 'smooth', flW: 0, flN: 6, flH: 1.5, flR: 0, clear: 0.8, capL: 34, grip: 'lobes', gripN: 4, gripH: 7, testH: 12 };
+export const DEFAULTS = { plugD: 21, plugC: 0.2, plugL: 20, hoseD: 16, hoseC: 0.2, wall: 2, hoseL: 17,
+  bodyL: 15, fl: 'scallop', flW: 0, flN: 8, flH: 3, flR: 0, clear: 0.8, capL: 34, grip: 'lobes', gripN: 4, gripH: 7, testH: 12 };
 export const LIMITS = { plugD: [12, 60], plugC: [-1, 2], plugL: [10, 60], hoseD: [8, 60], hoseC: [-1, 2], wall: [1, 6], hoseL: [16, 60],
   bodyL: [6, 50], flW: [0, 20], flR: [0, 6], clear: [0.2, 1.6], capL: [28, 70], testH: [5, 30] };
 // n / h: [mặc định, nhỏ nhất, lớn nhất]; thiếu = kiểu đó không dùng
