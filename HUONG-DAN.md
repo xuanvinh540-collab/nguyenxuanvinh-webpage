@@ -20,6 +20,10 @@ Tài liệu ghi lại cấu trúc trang, cách chỉnh, cách đưa lên web và
 | `img/uploads/` | Ảnh thay hoặc thêm bằng trang edit (tự nén khi lưu) | Có |
 | `img/clients/` | Logo khách hàng | Có |
 | `img/about/vinh.jpg` | Ảnh chân dung | Có |
+| `play/index.html` | Trang liệt kê các tool; thêm tool mới thì chép một khối `<section class="tool">` | Có |
+| `play/apps/` | File .exe cho nút tải ở trang play. Có bản mới thì chép đè, giữ nguyên tên (tối đa 25 MB mỗi file) | Có |
+| `tools/hose-connector/` | Trang tùy biến đầu nối ống (file dựng sẵn, đừng sửa tay) | Có |
+| `tools-src/hose-connector/` | Mã nguồn của tool: sửa ở đây rồi `npm install && npm run build` | Không |
 | `edit.html` | Lối tắt mở chế độ sửa (`index.html?edit`) | Không |
 | `start.bat` | Bật server trên máy để xem trang (bắt buộc cho WebGL và trang edit) | Không |
 | `deploy.bat` | Nhấp đúp để đưa lên web và lưu GitHub (xem mục 4) | Không |
@@ -34,7 +38,7 @@ Các mục "Không" đã nằm trong `.gitignore`.
 
 ## 2. Kiến trúc trang (từ trên xuống)
 
-1. **Hero tên** (`#orbitWrap` / `.orbit`): nền xanh rêu có đường đồng mức động, chữ NGUYEN (neon) / XUAN VINH (trắng). Cuộn xuống thì chữ vỡ thành hạt và ghép thành ảnh hero.
+1. **Hero tên** (`#orbitWrap` / `.orbit`): nền xanh rêu có đường đồng mức động, chữ NGUYEN (neon) / XUAN VINH (trắng). Cuộn xuống thì chữ vỡ thành hạt và ghép thành ảnh hero. Hai chữ **work** (tự cuộn xuống ảnh đầu tiên) và **play** (mở trang `play/`).
 2. **Ảnh cuộn** (`#fly`): 3 cảnh (Asni Marrakech vườn → sảnh → Kaan Dakhla). Cuộn = zoom vào ảnh, sang ảnh mới bằng chuyển cảnh WebGL gợn sóng.
 3. **Dải chữ chạy** (`.ticker`).
 4. **Giới thiệu** (`#about`): ảnh chân dung cao bằng đoạn giới thiệu, chữ ký.
@@ -160,7 +164,7 @@ Chạy trong Git Bash, tại `D:\Ai\Vinhportfolio`:
 S=$(date +%Y%m%d-%H%M); mkdir -p _backup/$S && cp -r index.html js img _backup/$S/
 
 # 2. dựng thư mục deploy (chỉ những gì cần lên web)
-rm -rf site && mkdir site && cp index.html robots.txt sitemap.xml site/ && cp -r js img site/
+rm -rf site && mkdir site && cp index.html robots.txt sitemap.xml site/ && cp -r js img tools play site/
 
 # 3. deploy Cloudflare Pages
 npx wrangler@3 pages deploy site --project-name vinhviz --branch main --commit-dirty=true

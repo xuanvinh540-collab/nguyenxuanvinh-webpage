@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Parametric hose connector — Nguyen Xuan Vinh</title>
+<meta name="description" content="Free browser tool: resize a threaded garden hose connector, choose the grip, inspect it in section, and download STL files ready for 3D printing.">
+<link rel="canonical" href="https://nxvinh.pages.dev/tools/hose-connector/"><meta name="theme-color" content="#262b1f">
+<meta property="og:type" content="website"><meta property="og:title" content="Parametric hose connector — Nguyen Xuan Vinh">
+<meta property="og:description" content="Resize it, section it, download STL files for 3D printing.">
+<meta property="og:url" content="https://nxvinh.pages.dev/tools/hose-connector/"><meta property="og:image" content="https://nxvinh.pages.dev/img/tools/hose-connector-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23262b1f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='26' fill='%23d4ff00'%3EVX%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dfe4e6;--panel:#f6f8f8;--ink:#1b2529;--mute:#55646a;--line:#c5ced1;--in:#00707a;--out:#b4480f;--field:#fff;--tag:#fff;--warn:#fbe9dc;--warnt:#6f2b06;color-scheme:light;font:15px/1.45 Inter,"Segoe UI",system-ui,sans-serif;color:var(--ink)}
+[data-bg=dark]{--bg:#1a2023;--panel:#232b2f;--ink:#e6ecee;--mute:#a0adb2;--line:#3d484d;--in:#55c4cc;--out:#f2965f;--field:#1a2023;--tag:#14191b;--warn:#4a2c1a;--warnt:#ffd3b5;color-scheme:dark}
+[data-bg=moss]{--bg:#262b1f;--panel:#1f2419;--ink:#f7f7f2;--mute:#b9a58c;--line:#444a39;--in:#d4ff00;--out:#e8b07c;--field:#2b3123;--tag:#1c2016;--warn:#4b3a24;--warnt:#ffe0bd;--pri:#d4ff00;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:grid;grid-template:auto minmax(0,1fr)/340px minmax(0,1fr);background:var(--bg)}
+aside{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#scroll{overflow:auto;flex:1;min-height:0;padding:18px 20px 24px}
+footer{border-top:1px solid var(--line);padding:12px 20px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}#msg,#reset{grid-column:1/-1}#full{display:none}
+h1{font:400 34px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 18px;line-height:1.15}
+section{border-top:1px solid var(--line);padding:14px 0 16px}
+h2{font-size:16px;margin:0 0 8px;font-weight:650;color:var(--c,var(--ink))}h2 span{font-weight:400;font-size:13px;color:var(--mute);margin-left:4px}
+#bar{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;background:var(--panel);border-bottom:1px solid var(--line);padding:0 20px;height:48px}
+#bar a{font:400 20px Anton,Impact,sans-serif;color:var(--ink);text-decoration:none;min-height:44px;display:flex;align-items:center}#bar button{border:0;background:none;font-weight:400;min-height:44px}
+.shot body{display:block}.shot :is(#bar,aside,#view,.tag){display:none}.shot main{height:100vh}
+.st,#tabs{display:none}.sub{margin:2px 0 8px;font-size:13px;color:var(--mute)}
+.f{display:grid;grid-template-columns:1fr 84px;gap:0 12px;align-items:center;margin-bottom:6px}
+.f label{font-size:14px}.f input[type=range]{grid-column:1/-1;width:100%;margin:0;accent-color:var(--c,var(--ink));height:22px}
+.f input[type=number],select{font:600 15px Inter,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;width:100%;padding:4px 7px;border:1px solid var(--line);border-radius:5px;background:var(--field);color:var(--ink)}
+.f input[type=number]{text-align:right}.f:has(select){grid-template-columns:auto 1fr}
+.real{margin:4px 0 0;font-weight:600;color:var(--c);font-variant-numeric:tabular-nums}
+.note{margin:0 0 8px;font-size:13px;color:var(--mute)}#tinfo{margin:8px 0 0}
+:focus-visible{outline:2px solid var(--in);outline-offset:2px}[hidden]{display:none!important}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px}
+dt{color:var(--mute)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+#msg{font-size:13px;margin:0;padding:8px 10px;background:var(--warn);color:var(--warnt);border-radius:5px}#msg:empty{display:none}
+button{font:600 14px Inter,"Segoe UI",sans-serif;padding:9px 8px;border-radius:5px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}button:disabled{opacity:.5;cursor:default}
+.pri{background:var(--pri,var(--ink));color:var(--panel);border-color:var(--pri,var(--ink))}.pri:hover{opacity:.88}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.three{grid-template-columns:1fr 1fr 1fr}
+main{position:relative;min-width:0;min-height:0;overflow:hidden}canvas{display:block;position:absolute;inset:0;touch-action:none}
+#view{position:absolute;left:16px;top:16px;display:flex;flex-wrap:wrap;gap:8px;z-index:2}
+#view button{padding:7px 11px;font-weight:400;background:var(--panel)}#view label{white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:7px 11px;font-size:14px;display:flex;gap:7px;align-items:center;cursor:pointer}
+#view input{accent-color:var(--ink);margin:0}
+.tag{position:absolute;left:0;top:0;pointer-events:none;color:var(--tag);font-weight:600;font-size:14px;padding:3px 9px;border-radius:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tin{background:var(--in)}#tout{background:var(--out)}
+@media(max-width:760px){
+body{grid-template:auto 40dvh minmax(0,1fr)/1fr;overscroll-behavior:none}body.full{grid-template-rows:auto minmax(0,1fr) auto}#bar{order:-2;padding:0 16px;height:44px}
+main{order:-1}aside{border-right:0;border-top:1px solid var(--line)}
+.full #tabs,.full #scroll{display:none}#full{display:block}
+h1{display:none}section{display:none;border:0;padding:0}section.on{display:block}section>h2{font-size:15px;margin-bottom:6px}
+#scroll{padding:10px 16px 14px;overscroll-behavior:contain}
+#tabs{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);flex:none;padding:0 6px}
+#tabs button{flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mute);min-height:46px;padding:0 11px}
+#tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.f{grid-template-columns:1fr 44px 76px 44px;gap:0 6px;margin-bottom:4px}.f:has(select){grid-template-columns:auto 1fr;gap:0 12px;margin-bottom:8px}
+.st{display:block;width:44px;height:44px;padding:0;font-size:22px;font-weight:400;touch-action:manipulation}
+.f input[type=number],select{font-size:16px;height:44px}.f input[type=number]{text-align:center;padding:4px 2px;appearance:textfield;-moz-appearance:textfield}
+.f input::-webkit-inner-spin-button{display:none}.f input[type=range]{height:34px;touch-action:pan-y}
+#t1,#t2,#t3{min-height:46px}
+footer{padding:8px 16px calc(8px + env(safe-area-inset-bottom));grid-template-columns:auto 1fr 1fr}footer button{min-height:46px;padding:0 10px}#reset{grid-column:auto;order:-1;font-size:0}#reset::after{content:"Về gốc";font-size:14px}
+#msg{order:-2;max-height:58px;overflow:auto}
+#view{left:0;right:0;top:0;padding:8px 10px;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+#view label,#view button{flex:none;min-height:40px;padding:0 10px;font-size:13px;white-space:nowrap}#full{order:-2}#bg{order:-1}
+.tag{font-size:13px;padding:2px 7px}}
+@media(max-height:520px) and (min-width:761px){#bar{height:36px}body{grid-template-columns:320px minmax(0,1fr)}#scroll{padding:10px 16px}h1{display:none}section:first-of-type{border:0;padding-top:0}footer{padding:8px 16px;grid-template-columns:1fr 1fr 1fr}#reset{grid-column:auto;font-size:0}#reset::after{content:"Về gốc";font-size:14px}}
+</style></head><body>
+<header id="bar"><a href="../../play/" aria-label="Back to play">← play</a><button id="lang"></button></header>
+<aside><nav id="tabs" role="tablist"></nav><div id="scroll">
+<h1>Tùy biến đầu nối ống</h1>
+<section data-tab="Đầu vào" style="--c:var(--in)"><h2>Đầu vào <span>đầu cắm O-ring</span></h2><div id="g-in"></div><p class="real" id="realIn"></p></section>
+<section data-tab="Đầu ra" style="--c:var(--out)"><h2>Đầu ra <span>đầu gắn ống mềm</span></h2><div id="g-out"></div><p class="real" id="realOut"></p></section>
+<section data-tab="Vành thân"><h2>Vành thân <span>chỗ giữ tay khi siết nắp</span></h2><div class="f"><label for="fl">Kiểu ngấn</label><select id="fl"></select></div><div id="g-body"></div></section>
+<section data-tab="Nắp"><h2>Tay cầm nắp</h2><div class="f"><label for="grip">Kiểu ngấn</label><select id="grip"></select></div><div id="g-cap"></div></section>
+<section data-tab="In thử"><h2>In thử độ khít</h2><p class="note">Chỉ in đoạn ống thành mỏng, đúng Ø in thật, để thử vừa khít trước khi in cả bộ.</p><div id="g-test"></div>
+<div class="btns three"><button id="t1" disabled>Đầu vào</button><button id="t2" disabled>Đầu ra</button><button id="t3" disabled>Cả hai</button></div><p class="note" id="tinfo"></p></section>
+<section data-tab="Thông số"><h2>Thông số tính ra</h2><dl id="info"></dl></section>
+</div>
+<footer><p id="msg" role="status"></p><button class="pri" id="s1" disabled>Tải STL thân</button><button class="pri" id="s2" disabled>Tải STL nắp</button><button id="reset">Về kích thước gốc</button></footer>
+</aside>
+<main><div id="view"><label><input type="checkbox" id="vcap" checked>Nắp</label><label><input type="checkbox" id="vopen" checked>Tách nắp</label><label><input type="checkbox" id="vcut">Cắt đôi</label><label><input type="checkbox" id="vhose">Ống mềm</label><label><input type="checkbox" id="vtest">Mẫu in thử</label><button id="fitv">Vừa khung</button><button id="bg"></button><button id="full" aria-pressed="false">Phóng 3D</button></div>
+<div class="tag" id="tin"></div><div class="tag" id="tout"></div></main>
+<script type="module">/*APP*/</script></body></html>

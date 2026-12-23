@@ -15,6 +15,8 @@ if exist robots.txt copy /y robots.txt site\ >nul
 if exist sitemap.xml copy /y sitemap.xml site\ >nul
 xcopy js site\js\ /e /i /q /y >nul
 xcopy img site\img\ /e /i /q /y >nul
+xcopy tools site\tools\ /e /i /q /y >nul
+xcopy play site\play\ /e /i /q /y >nul
 
 echo [2/3] Dua len Cloudflare (lan dau mat 1-2 phut tai wrangler, cu doi) ...
 call npx --yes wrangler@3 pages deploy site --project-name=%PROJECT% --branch=main --commit-dirty=true
